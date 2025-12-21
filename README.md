@@ -3,6 +3,7 @@
 Phân tích dữ liệu bán lẻ nhằm khám phá mối quan hệ giữa các sản phẩm thường được mua cùng nhau bằng các kỹ thuật **Association Rule Mining** như **Apriori** và **FP-Growth**.  
 Project triển khai pipeline đầy đủ từ xử lý dữ liệu → khai thác luật → so sánh thuật toán → trực quan hóa kết quả.
 
+ QuangHai
 ## Thành viên
 
 - 1671040025 Nguyễn Trung Thành
@@ -292,3 +293,4 @@ jupyter nbconvert notebooks/runs/apriori_modelling_run.ipynb --to html
 
 Project được thực hiện bởi:
 - Trang Le
+
