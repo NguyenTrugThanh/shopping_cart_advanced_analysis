@@ -3,11 +3,11 @@
 Phân tích dữ liệu bán lẻ nhằm khám phá mối quan hệ giữa các sản phẩm thường được mua cùng nhau bằng các kỹ thuật **Association Rule Mining** như **Apriori** và **FP-Growth**.  
 Project triển khai pipeline đầy đủ từ xử lý dữ liệu → khai thác luật → so sánh thuật toán → trực quan hóa kết quả.
 
-Thành viên:
-1671040025 Nguyễn Trung Thành
-1771040010 Nguyễn Văn Hải
-1771040011 Bế Quang Hải
+## Thành viên
 
+- 1671040025 Nguyễn Trung Thành
+- 1771040010 Nguyễn Văn Hải
+- 1771040011 Bế Quang Hải
 
 ---
 
@@ -37,7 +37,7 @@ Thành viên:
 
 ## Project Structure
 
-
+```
 shopping_cart_advanced_analysis/
 ├── data/
 │   ├── raw/
@@ -71,170 +71,203 @@ shopping_cart_advanced_analysis/
 ├── run_papermill.py
 ├── requirements.txt
 └── README.md
+```
 
 
 ## Installation
+
+```bash
 git clone <your_repo_url>
 cd shopping_cart_advanced_analysis
 conda create -n shopping_env python=3.11
 conda activate shopping_env
 pip install -r requirements.txt
+```
 
 ## Data Preparation
 
-#Đặt file dữ liệu gốc tại:
+Đặt file dữ liệu gốc tại:
+```
 data/raw/online_retail.csv
+```
 
-#File output sẽ được sinh tự động tại:
+File output sẽ được sinh tự động tại:
+```
 data/processed/
+```
 
-##Pipeline Overview
-1. Data Preprocessing & EDA
+## Pipeline Overview
 
-📓 Notebook: preprocessing_and_eda.ipynb
+### 1. Data Preprocessing & EDA
 
-Làm sạch dữ liệu (huỷ đơn, quantity âm, price = 0)
+📓 **Notebook:** `preprocessing_and_eda.ipynb`
 
-Chuẩn hoá thông tin sản phẩm & khách hàng
+- Làm sạch dữ liệu (huỷ đơn, quantity âm, price = 0)
+- Chuẩn hoá thông tin sản phẩm & khách hàng
+- Phân tích thống kê mô tả dữ liệu
 
-Phân tích thống kê mô tả dữ liệu
-#Biểu đồ phân bố số giao dịch theo thời gian
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20222435.png
-#Top sản phẩm bán chạy
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20222510.png
+**Visualizations:**
 
-##2. Basket Preparation
+![Biểu đồ phân bố số giao dịch theo thời gian](pic/Screenshot%202025-12-21%20222435.png)
 
-📓 Notebook: basket_preparation.ipynb
+![Top sản phẩm bán chạy](pic/Screenshot%202025-12-21%20222510.png)
 
-Group dữ liệu theo InvoiceNo và Description
+---
 
-Xây dựng Basket Matrix
+### 2. Basket Preparation
 
-Chuyển dữ liệu về dạng nhị phân (0/1)
-#Trích xuất một phần Basket Matrix
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20222938.png
+📓 **Notebook:** `basket_preparation.ipynb`
 
-Output:
+- Group dữ liệu theo InvoiceNo và Description
+- Xây dựng Basket Matrix
+- Chuyển dữ liệu về dạng nhị phân (0/1)
+
+![Trích xuất một phần Basket Matrix](pic/Screenshot%202025-12-21%20222938.png)
+
+**Output:**
+```
 data/processed/basket_bool.parquet
+```
 
-## 3. Apriori Modelling
+---
 
-📓 Notebook: apriori_modelling.ipynb
+### 3. Apriori Modelling
 
-Khai thác Frequent Itemsets bằng Apriori
+📓 **Notebook:** `apriori_modelling.ipynb`
 
-Sinh luật kết hợp dựa trên Support, Confidence, Lift
+- Khai thác Frequent Itemsets bằng Apriori
+- Sinh luật kết hợp dựa trên Support, Confidence, Lift
+- Lọc và sắp xếp các luật có ý nghĩa
 
-Lọc và sắp xếp các luật có ý nghĩa
-#Bar chart: Top luật theo Lift
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20223047.png
+**Visualizations:**
 
-#Scatter plot: Support – Confidence – Lift
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20223233.png
+![Bar chart: Top luật theo Lift](pic/Screenshot%202025-12-21%20223047.png)
 
-#Network graph luật kết hợp (Apriori)
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224201.png
-Output:
+![Scatter plot: Support – Confidence – Lift](pic/Screenshot%202025-12-21%20223233.png)
+
+![Network graph luật kết hợp (Apriori)](pic/Screenshot%202025-12-21%20224201.png)
+
+**Output:**
+```
 data/processed/rules_apriori_filtered.csv
+```
 
-## 4. FP-Growth Modelling
+---
 
-📓 Notebook: fp_growth_modelling.ipynb
+### 4. FP-Growth Modelling
 
-Khai thác Frequent Itemsets bằng FP-Growth
+📓 **Notebook:** `fp_growth_modelling.ipynb`
 
-Sinh luật kết hợp
+- Khai thác Frequent Itemsets bằng FP-Growth
+- Sinh luật kết hợp
+- So sánh kết quả với Apriori
 
-So sánh kết quả với Apriori
-Bar chart: Top luật theo Lift (FP-Growth)
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224056.png
+**Visualizations:**
 
-Network graph luật kết hợp (FP-Growth)
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20223956.png
-Output:
+![Bar chart: Top luật theo Lift (FP-Growth)](pic/Screenshot%202025-12-21%20224056.png)
 
+![Network graph luật kết hợp (FP-Growth)](pic/Screenshot%202025-12-21%20223956.png)
+
+**Output:**
+```
 data/processed/rules_fpgrowth_filtered.csv
-##5. So sánh Apriori vs FP-Growth
+```
 
-📓 Notebook: compare_apriori_fpgrowth.ipynb
+---
 
-So sánh thời gian chạy
+### 5. So sánh Apriori vs FP-Growth
 
-So sánh số Frequent Itemsets
+📓 **Notebook:** `compare_apriori_fpgrowth.ipynb`
 
-So sánh số Association Rules
-Bảng/biểu đồ so sánh Apriori vs FP-Growth:
-# Chạy benchmark
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224720.png
-#Biểu đồ so sánh thời gian
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224736.png
-# Biểu đồ số lượng itemsets & rules
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224751.png
-# Độ dài trung bình iemset
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224800.png
-# Một vài luật tiêu biểu từ mỗi thuật toán
-https://github.com/TrangLe1912/shopping_cart_advanced_analysis/blob/main/pic/Screenshot%202025-12-21%20224812.png
+- So sánh thời gian chạy
+- So sánh số Frequent Itemsets
+- So sánh số Association Rules
+
+**Visualizations:**
+
+![Bảng/biểu đồ so sánh Apriori vs FP-Growth - Chạy benchmark](pic/Screenshot%202025-12-21%20224720.png)
+
+![Biểu đồ so sánh thời gian](pic/Screenshot%202025-12-21%20224736.png)
+
+![Biểu đồ số lượng itemsets & rules](pic/Screenshot%202025-12-21%20224751.png)
+
+![Độ dài trung bình itemset](pic/Screenshot%202025-12-21%20224800.png)
+
+![Một vài luật tiêu biểu từ mỗi thuật toán](pic/Screenshot%202025-12-21%20224812.png)
 
 
-##Run Pipeline
+## Run Pipeline
 
 Chạy toàn bộ pipeline tự động bằng Papermill:
-python run_papermill.py
 
-Kết quả sinh ra:
+```bash
+python run_papermill.py
+```
+
+### Kết quả sinh ra:
+
+**Data:**
+```
 data/processed/
 ├── cleaned_uk_data.csv
 ├── basket_bool.parquet
 ├── rules_apriori_filtered.csv
 └── rules_fpgrowth_filtered.csv
+```
 
+**Notebooks:**
+```
 notebooks/runs/
 ├── preprocessing_and_eda_run.ipynb
 ├── basket_preparation_run.ipynb
 ├── apriori_modelling_run.ipynb
 ├── fp_growth_modelling_run.ipynb
 └── compare_apriori_fpgrowth_run.ipynb
+```
 
-##Changing Parameters
+---
 
-Có thể điều chỉnh tham số trong run_papermill.py hoặc cell PARAMETERS:
+## Changing Parameters
+
+Có thể điều chỉnh tham số trong `run_papermill.py` hoặc cell PARAMETERS:
+
+```python
 MIN_SUPPORT = 0.01
 MAX_LEN = 3
 FILTER_MIN_CONF = 0.3
 FILTER_MIN_LIFT = 1.2
+```
 
-##Visualization & Results
+---
+
+## Visualization & Results
 
 Các notebook modelling hiển thị:
 
-Top luật theo Lift
+- Top luật theo Lift
+- Top luật theo Confidence
+- Scatter plot Support – Confidence – Lift
+- Network graph giữa các sản phẩm
+- Biểu đồ Plotly tương tác
 
-Top luật theo Confidence
+### Export notebook sang HTML:
 
-Scatter plot Support – Confidence – Lift
-
-Network graph giữa các sản phẩm
-
-Biểu đồ Plotly tương tác
-
-Export notebook sang HTML:
-
+```bash
 jupyter nbconvert notebooks/runs/apriori_modelling_run.ipynb --to html
+```
 
-##Ứng dụng thực tế
+---
 
-Product recommendation
+## Ứng dụng thực tế
 
-Cross-selling strategy
+- Product recommendation
+- Cross-selling strategy
+- Gợi ý combo sản phẩm
+- Phân tích hành vi mua hàng
+- Sắp xếp sản phẩm trong siêu thị
 
-Gợi ý combo sản phẩm
+## Tech Stack
 
-Phân tích hành vi mua hàng
-
-Sắp xếp sản phẩm trong siêu thị
-
-##Tech Stack
 | Công nghệ            | Mục đích                      |
 | -------------------- | ----------------------------- |
 | Python               | Ngôn ngữ chính                |
@@ -245,15 +278,17 @@ Sắp xếp sản phẩm trong siêu thị
 | Plotly               | Biểu đồ & dashboard tương tác |
 | Jupyter Notebook     | Môi trường phân tích          |
 
-##Roadmap
+---
 
-Streamlit dashboard
+## Roadmap
 
-Weighted association rules
+- Streamlit dashboard
+- Weighted association rules
+- Correlation-aware rule ranking
 
-Correlation-aware rule ranking
+---
 
-##Author
+## Author
 
 Project được thực hiện bởi:
-Trang Le
+- Trang Le
